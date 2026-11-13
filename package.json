@@ -1,0 +1,15 @@
+{
+  "name": "boda-larisa-fredy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Invitación web para la boda de Larisa & Fredy",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

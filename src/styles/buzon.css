@@ -1,0 +1,36 @@
+/* Buzón sellado: fondo burgundy tipo cuero, un "sobre" de papel crema y el sello de lacre olivo */
+.buzon { background: var(--grano), var(--burdeos); color: var(--texto-claro); }
+@media (prefers-color-scheme: dark) { .buzon { background: var(--grano), var(--burdeos-oscuro); } }
+.buzon h2, .buzon label { color: var(--texto-claro); }
+.buzon .cabeza p, .buzon .estado { color: var(--texto-claro); opacity: .85; }
+.buzon .cabeza::after { background: var(--texto-claro); }
+
+.sobre {
+  background: var(--grano), var(--papel); color: var(--papel-tinta);
+  padding: 2rem 1.5rem 2.5rem; border-radius: 2px;
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .7);
+}
+.sobre label { color: var(--papel-tinta); }
+.sobre input, .sobre textarea { background: #F7F2E9; color: var(--papel-tinta); border-color: #C4B397; }
+.sobre .contador, .sobre .hecho p { color: var(--papel-suave); }
+.sobre .estado { color: var(--papel-tinta); opacity: 1; }
+.sobre .estado.error { color: #561519; }
+.sobre .btn { color: var(--papel-tinta); border-color: #5F5B36; }
+.sobre .btn:hover { color: var(--texto-claro); }
+.sobre .btn.lleno { background: #4D4A2A; border-color: #4D4A2A; color: var(--papel); }
+.sobre .btn.lleno:hover { background: #5F5B36; border-color: #5F5B36; }
+
+.sello { width: 96px; height: 96px; display: block; margin: -4.5rem auto 1rem; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.sello-final { width: 120px; height: 120px; display: block; margin: 0 auto 1rem; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3)); }
+@media (prefers-reduced-motion: no-preference) {
+  .sellando { animation: estampa .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+}
+@keyframes estampa { from { transform: scale(1.8) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Vista de los novios */
+.vista-novios { min-height: 100svh; border: 0; }
+.vista-novios .btn.lleno { background: #4D4A2A; border-color: #4D4A2A; color: var(--papel); }
+.mensajes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.mensaje { background: var(--grano), var(--papel); color: var(--papel-tinta); padding: 1.5rem; border-radius: 2px; box-shadow: 0 12px 30px -20px rgba(0, 0, 0, .5); }
+.mensaje p { white-space: pre-wrap; font-size: 1.05rem; }
+.mensaje .firma { font-family: var(--serif); font-style: italic; color: #561519; margin: 0; }

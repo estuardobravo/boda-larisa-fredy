@@ -1,0 +1,60 @@
+.hero {
+  min-height: 100svh;
+  background: var(--grano), var(--olivo);
+  color: var(--texto-claro);
+  display: grid; place-items: center; text-align: center;
+  padding: 4rem 1.25rem 3rem;
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) { .hero { background: var(--grano), var(--olivo-oscuro); } }
+
+.rama { width: min(420px, 88vw); height: auto; display: block; margin: 0 auto 1.5rem; }
+.rama .tallo { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.rama .hoja { fill: none; stroke: currentColor; stroke-width: 1.1; }
+.rama .aceituna { fill: var(--sobre-olivo); opacity: .85; }
+
+.hero .intro { font-size: 1rem; letter-spacing: .02em; opacity: .85; margin-bottom: .75rem; }
+.nombres { font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 15vw, 7.5rem); line-height: .95; letter-spacing: -.01em; margin: 0; }
+.nombres .y { display: block; font-style: italic; font-size: .42em; margin: .15em 0; opacity: .8; }
+.fecha-hero { margin-top: 1.75rem; font-family: var(--serif); font-size: clamp(.95rem, 3.6vw, 1.15rem); letter-spacing: .32em; text-transform: uppercase; }
+
+.cuenta { display: flex; gap: clamp(1rem, 5vw, 2.5rem); justify-content: center; margin-top: 2.25rem; }
+.cuenta div { min-width: 3.5rem; }
+.cuenta b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.cuenta span { font-size: .85rem; opacity: .75; }
+
+.bajar { display: inline-block; margin-top: 2.5rem; font-size: .95rem; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; opacity: .85; }
+
+/* Única animación automática de la página: la rama se dibuja y aparece el texto */
+@media (prefers-reduced-motion: no-preference) {
+  .rama .tallo, .rama .hoja { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: trazo 2.2s ease forwards; }
+  .rama .hoja { animation-duration: 1.2s; }
+  .rama .aceituna { animation: aparece .8s ease both; }
+  .hero-texto { animation: entra 1.2s ease .9s both; }
+}
+@keyframes trazo { to { stroke-dashoffset: 0; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: .85; } }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Botón principal: una tarjeta de papel con el sello de lacre */
+.cta-sello {
+  display: inline-flex; align-items: center; gap: .9rem;
+  margin-top: 2.5rem; padding: .55rem 1.6rem .55rem .55rem;
+  background: var(--grano), var(--papel); color: var(--papel-tinta);
+  border-radius: 999px; text-decoration: none; text-align: left;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .55);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s;
+}
+.cta-icono { width: 3.4rem; height: 3.4rem; flex: none; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.cta-texto b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; line-height: 1.15; }
+.cta-texto small { display: block; font-size: .85rem; color: var(--papel-suave); }
+.cta-sello:hover, .cta-sello:focus-visible { transform: translateY(-3px); box-shadow: 0 20px 36px -16px rgba(0, 0, 0, .6); }
+.cta-sello:hover .cta-icono, .cta-sello:focus-visible .cta-icono { transform: rotate(-14deg) scale(1.06); }
+.cta-sello:active { transform: translateY(0) scale(.98); }
+
+.ver-mas {
+  display: block; width: fit-content; margin: 1.5rem auto 0;
+  font-size: .95rem; text-decoration: none; opacity: .8;
+  border-bottom: 1px solid currentColor; padding-bottom: 2px;
+}
+.ver-mas:hover { opacity: 1; }

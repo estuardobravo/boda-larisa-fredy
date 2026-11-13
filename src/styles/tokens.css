@@ -1,0 +1,50 @@
+/* Paleta de los novios: verde olivo, burgundy y crema, con textura de cuero y papel */
+:root {
+  --olivo: #4D4A2A;
+  --olivo-medio: #5F5B36;
+  --olivo-oscuro: #35321B;
+  --salvia: #9A9471;
+
+  --burdeos: #561519;
+  --burdeos-hover: #6E2229;
+  --burdeos-oscuro: #3E0D10;
+
+  --crema: #D3C2AA;           /* el crema de la paleta */
+  --fondo: #E3D7C4;
+  --superficie: #EBE2D3;
+  --blanco: #F4EEE4;
+  --linea: #C4B397;
+
+  --tinta: #2D2A18;
+  --tinta-suave: #5C5640;
+  --texto-claro: #EADCC4;     /* texto crema sobre olivo y burgundy */
+  --sobre-olivo: #EADCC4;
+
+  --falta-bg: #EFD9B4;
+  --falta-tx: #6E4410;
+
+  /* Colores fijos para el "papel" del buzón y del botón principal */
+  --papel: #EFE6D7;
+  --papel-tinta: #2D2A18;
+  --papel-suave: #5C5640;
+
+  /* Grano y manchas suaves, como el cuero y el papel de la paleta */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .10 0'/%3E%3C/filter%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 -.01'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #1E1C12; --superficie: #26241A; --blanco: #2E2B1F;
+    --tinta: #EADCC4; --tinta-suave: #BBAE92; --linea: #45412D;
+    --crema: #3A3626; --salvia: #8C8566; --olivo: #3F3C22; --olivo-medio: #B9AF86;
+    --olivo-oscuro: #2A2816;
+    --burdeos: #6B1E24; --burdeos-hover: #82292F;
+    --falta-bg: #4A3A1E; --falta-tx: #F2D3A0;
+    color-scheme: dark;
+  }
+}
