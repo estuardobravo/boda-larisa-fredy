@@ -11,7 +11,7 @@ export function datosDe(form) {
  * Maneja el ciclo completo de un formulario: validar, enviar, mostrar estado y error.
  * - validar(datos) devuelve un texto de error o nada.
  * - accion(datos) hace el envío y debe lanzar error si falla.
- * - exito(datos) se ejecuta cuando todo salió bien.
+ * - exito(datos, respuesta) se ejecuta cuando todo salió bien.
  */
 export function manejarFormulario(form, { validar, accion, exito, enviando = 'Enviando…', errorRed }) {
   const estado = $('.estado', form);
@@ -34,7 +34,7 @@ export function manejarFormulario(form, { validar, accion, exito, enviando = 'En
       const respuesta = await accion(datos);
       if (!respuesta?.ok) throw new Error(respuesta?.error || 'sin respuesta');
       mostrar('');
-      exito?.(datos);
+      exito?.(datos, respuesta);
     } catch {
       mostrar(errorRed, 'error');
     } finally {

@@ -1,19 +1,23 @@
 import { boda } from '../config/boda.js';
-import { esc, falta, seccion } from '../lib/html.js';
+import { esc, falta, seccion, ramita } from '../lib/html.js';
+import { iconos } from '../ui/iconos.js';
+import { urlMaps, urlWaze } from '../lib/mapas.js';
 
-const mapsUrl = l => l.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.busqueda)}`;
-const wazeUrl = l => `https://waze.com/ul?q=${encodeURIComponent(l.direccion !== 'Dirección pendiente' ? l.direccion : l.busqueda)}&navigate=yes`;
+/** Ceremonia y recepción: hora, lugar y botones para llegar. */
+const ICONOS = [iconos.iglesia, iconos.copas];
 
-const tarjeta = l => `
+const lugar = (l, i) => `
   <article class="lugar">
-    <p class="cuando">${esc(l.cuando)}</p>
-    <h3>${esc(l.nombre)}</h3>
+    <span class="lugar-icono">${ICONOS[i] ?? iconos.lugar}</span>
+    <h3 class="lugar-evento">${esc(l.evento)}</h3>
+    <p class="lugar-hora">${esc(l.hora)}</p>
+    <p class="lugar-nombre">${esc(l.nombre)}</p>
     ${falta(l.pendiente)}
-    <p class="dir">${esc(l.direccion)}</p>
-    ${l.notas.length ? `<ul>${l.notas.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-    <div class="botones">
-      <a class="btn" href="${esc(mapsUrl(l))}" target="_blank" rel="noopener">Google Maps</a>
-      <a class="btn" href="${esc(wazeUrl(l))}" target="_blank" rel="noopener">Waze</a>
+    <p class="lugar-dir">${esc(l.direccion)}</p>
+    ${l.notas?.length ? `<p class="lugar-notas">${l.notas.map(esc).join('<br>')}</p>` : ''}
+    <div class="botones centrados">
+      <a class="btn lleno" href="${esc(urlMaps(l))}" target="_blank" rel="noopener">${iconos.lugar}Ver en Maps</a>
+      <a class="btn" href="${esc(urlWaze(l))}" target="_blank" rel="noopener">Waze</a>
     </div>
   </article>`;
 
@@ -21,10 +25,8 @@ export default {
   render: () =>
     seccion({
       id: 'lugares',
-      titulo: 'Dónde',
-      intro: 'Tocá los botones para abrir la ruta en tu celular.',
-      clase: 'alt',
-      ancho: true,
-      contenido: `<div class="lugares">${boda.lugares.map(tarjeta).join('')}</div>`
+      titulo: '¿Dónde?',
+      intro: 'Sábado 9 de enero en San Marcos',
+      contenido: `<div class="lugares">${boda.lugares.map(lugar).join(ramita('ramita-separador'))}</div>`
     })
 };

@@ -1,0 +1,309 @@
+/* ---- Ramitas de olivo decorativas ---- */
+.ramita { display: block; color: var(--acento); pointer-events: none; }
+.ramita .tallo { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.ramita .hoja { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.ramita .aceituna { fill: var(--burdeos); }
+.banda .ramita .aceituna { fill: var(--o-100); }
+.ramita-portada { width: 220px; margin: 0 auto 1.25rem; }
+.ramita-banda { width: 180px; margin: 2rem auto 0; opacity: .85; }
+.ramita-separador { width: 140px; margin: 2.25rem auto; opacity: .8; }
+
+/* ---- Portada ---- */
+.portada { padding-top: 3rem; }
+.nombres { font-family: var(--script); font-size: clamp(3.6rem, 16vw, 5rem); color: var(--o-800); line-height: 1.05; }
+.nombres .y { display: block; font-size: .55em; color: var(--burdeos); line-height: 1; }
+.fecha-corta { font-family: var(--serif); letter-spacing: .3em; font-size: 1rem; margin: .9rem 0 2rem; color: var(--o-800); }
+
+.portada-saludo { max-width: 26rem; margin: 0 auto 2rem; }
+.saludo-nombre { font-family: var(--script); font-size: clamp(2.1rem, 8vw, 2.6rem); color: var(--burdeos); line-height: 1.2; margin-bottom: .4rem; }
+.saludo-texto { font-size: 1.08rem; margin-bottom: .9rem; }
+.saludo-pases {
+  display: inline-flex; align-items: center; gap: .5rem; margin: 0;
+  background: var(--o-700); color: var(--o-100); padding: .5rem 1.1rem; border-radius: 999px; font-weight: 500;
+}
+.saludo-pases svg { width: 1.1rem; height: 1.1rem; color: #e8a7ae; }
+
+.foto-portada { position: relative; margin: 0 auto; max-width: 25rem; }
+.foto-portada img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.foto-portada figcaption {
+  position: absolute; inset: 0 0 auto; padding: 1.4rem 1rem 3rem; color: #fff;
+  font-family: var(--serif); letter-spacing: .32em; text-transform: uppercase; font-size: 1rem;
+  background: linear-gradient(rgba(20, 22, 0, .6), transparent);
+}
+
+/* Reproductor */
+.reproductor { max-width: 22rem; margin: 2.25rem auto 0; }
+.rep-titulo { font-family: var(--script); font-size: 2rem; color: var(--o-800); margin-bottom: .1rem; }
+.rep-cancion { color: var(--tinta-suave); font-size: .95rem; margin-bottom: 1rem; }
+.rep-barra { height: 3px; background: var(--linea); border-radius: 3px; overflow: hidden; }
+.rep-barra span { display: block; height: 100%; width: 0; background: var(--burdeos); transition: width .25s linear; }
+.rep-tiempos { display: flex; justify-content: space-between; font-size: .8rem; color: var(--tinta-suave); margin: .35rem 0 .6rem; font-variant-numeric: tabular-nums; }
+.rep-play {
+  width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 0; cursor: pointer; padding: .95rem;
+  background: var(--burdeos); color: var(--texto-claro); box-shadow: 0 10px 20px -10px rgba(86, 21, 25, .8);
+}
+.rep-play svg { width: 100%; height: 100%; display: block; }
+.rep-play:hover { background: var(--burdeos-hover); }
+
+/* ---- Banda con fecha y cuenta regresiva ---- */
+.cuenta-frase { max-width: 26rem; margin: 0 auto 2rem; font-size: 1.08rem; }
+.fecha-grande { margin-bottom: 2.25rem; }
+.fecha-mes { font-family: var(--serif); letter-spacing: .32em; text-transform: uppercase; margin: 0 0 .25rem; }
+.fecha-fila { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; max-width: 22rem; margin: 0 auto; }
+.fecha-lado {
+  font-family: var(--serif); letter-spacing: .22em; text-transform: uppercase; font-size: .95rem;
+  border-block: 1px solid var(--linea); padding: .5rem 0;
+}
+.fecha-dia { font-family: var(--script); font-size: 5rem; line-height: .9; color: var(--o-100); }
+.cuenta-numeros { display: flex; justify-content: center; align-items: flex-start; gap: .4rem; margin-bottom: 3.5rem; }
+.cuenta-numeros div { min-width: 3.6rem; }
+.cuenta-numeros b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 9vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.cuenta-numeros span { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--tinta-suave); }
+.cuenta-numeros i { font-style: normal; font-family: var(--serif); font-size: 2rem; line-height: 1.1; opacity: .6; }
+
+.cta-sello {
+  display: inline-flex; align-items: center; gap: .9rem;
+  padding: .5rem 1.6rem .5rem .5rem; border-radius: 999px; text-decoration: none; text-align: left;
+  background: var(--grano), var(--papel); color: var(--papel-tinta);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s;
+}
+.cta-icono { width: 3.4rem; height: 3.4rem; flex: none; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.cta-texto b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1.15; }
+.cta-texto small { display: block; font-size: .85rem; color: var(--papel-suave); }
+.cta-sello:hover, .cta-sello:focus-visible { transform: translateY(-3px); }
+.cta-sello:hover .cta-icono { transform: rotate(-14deg) scale(1.06); }
+
+/* ---- Accesos rápidos ---- */
+.accesos { padding: 3.75rem 1.75rem; text-align: center; }
+.accesos h2 { margin-bottom: 1.5rem; }
+.accesos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; }
+.accesos a {
+  display: flex; align-items: center; gap: .7rem; min-height: 3.6rem; padding: .75rem .9rem;
+  text-decoration: none; text-align: left; font-weight: 500; font-size: .95rem; line-height: 1.25;
+  background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 3px; color: var(--o-900);
+  transition: border-color .2s, transform .2s;
+}
+.accesos a:hover { border-color: var(--o-700); transform: translateY(-1px); }
+.accesos svg { width: 1.6rem; height: 1.6rem; flex: none; color: var(--o-700); }
+.accesos .principal { grid-column: span 2; }
+.accesos .principal a { justify-content: center; background: var(--grano), var(--burdeos); border-color: var(--burdeos); color: var(--texto-claro); font-size: 1.05rem; }
+.accesos .principal svg { color: var(--texto-claro); }
+
+/* ---- Historia ---- */
+.historia { max-width: 28rem; margin: 0 auto; font-size: 1.08rem; }
+
+/* ---- Calendario ---- */
+.calendario {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem .2rem;
+  max-width: 22rem; margin: 0 auto; font-family: var(--serif); font-size: 1.05rem;
+}
+.calendario span { display: grid; place-items: center; height: 2.4rem; position: relative; }
+.calendario .cal-dia-semana { font-family: var(--sans); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); height: 1.8rem; }
+.cal-boda svg { position: absolute; width: 2.9rem; height: 2.9rem; color: var(--o-100); fill: var(--burdeos); }
+.cal-boda b { position: relative; font-weight: 500; color: var(--o-100); }
+
+/* ---- Fotos entre secciones ---- */
+.fotos { display: grid; gap: 4px; background: var(--hoja); }
+.fotos figure { margin: 0; }
+.fotos img { width: 100%; height: 100%; object-fit: cover; }
+.fotos-2 { grid-template-columns: 1fr 1fr; }
+.fotos-2 img { aspect-ratio: 3 / 4; }
+.fotos-1 img { aspect-ratio: 16 / 10; }
+
+/* ---- Lugares ---- */
+.lugar { max-width: 24rem; margin: 0 auto; }
+.lugar-icono { display: inline-block; width: 2.6rem; height: 2.6rem; color: var(--o-700); }
+.lugar-icono svg { width: 100%; height: 100%; }
+.lugar-evento { font-family: var(--script); font-size: 2.6rem; color: var(--o-700); line-height: 1.15; }
+.lugar-hora { font-family: var(--serif); font-size: 1.9rem; color: var(--burdeos); margin: .1rem 0 .5rem; }
+.lugar-nombre { font-family: var(--serif); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: 1.02rem; margin-bottom: .2rem; }
+.lugar-dir { color: var(--tinta-suave); margin-bottom: .6rem; }
+.lugar-notas { font-size: .95rem; color: var(--tinta-suave); }
+
+/* ---- Vestimenta ---- */
+.vestimenta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; max-width: 24rem; margin: 0 auto 1.5rem; }
+.vest-figura svg { width: 4rem; height: 4rem; color: var(--o-700); margin: 0 auto .6rem; display: block; }
+.vest-figura p { margin: 0; font-size: .98rem; }
+.vest-figura b { display: block; font-family: var(--serif); letter-spacing: .2em; text-transform: uppercase; font-weight: 500; font-size: .85rem; margin-bottom: .2rem; }
+.vest-nota { color: var(--burdeos); font-weight: 500; max-width: 24rem; margin: 0 auto; }
+
+/* ---- Hoteles ---- */
+.hoteles { display: grid; gap: .8rem; text-align: left; }
+.hotel { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 3px; padding: 1.3rem 1.3rem 1.4rem; }
+.hotel h3 { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; margin-bottom: .25rem; }
+.hotel .meta { color: var(--tinta-suave); font-size: .95rem; margin-bottom: .8rem; }
+.hotel .botones .btn { padding: .5rem 1rem; font-size: .9rem; }
+
+/* ---- Regalos ---- */
+.regalo { max-width: 26rem; margin: 0 auto; }
+.tienda { font-family: var(--serif); font-size: 1.9rem; letter-spacing: .3em; text-transform: uppercase; margin: .25rem 0 1.25rem; }
+.regalo-codigo { margin: 1rem 0 0; font-size: .85rem; color: var(--tinta-suave); }
+
+/* ---- Preguntas ---- */
+#preguntas details { text-align: left; }
+details { border-bottom: 1px solid var(--linea); padding: 1rem 0; }
+details:first-of-type { border-top: 1px solid var(--linea); }
+summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--acento); }
+details[open] summary::after { content: "−"; }
+details p { margin: .6rem 0 0; color: var(--tinta-suave); }
+
+/* ---- Música (sugerencias) ---- */
+.playlist { margin-bottom: 2.5rem; display: grid; gap: 1rem; justify-items: center; }
+.playlist iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; }
+.playlist.vacia { background: var(--tarjeta); border: 1px dashed var(--linea); padding: 1.5rem; text-align: center; gap: .25rem; }
+.playlist-titulo { font-family: var(--serif); font-size: 1.3rem; margin: 0; }
+
+/* ---- Pie ---- */
+.pie-gracias { font-family: var(--script); font-size: clamp(2.8rem, 11vw, 3.4rem); color: var(--o-700); margin-bottom: 1.5rem; line-height: 1.1; }
+.pie-foto { position: relative; margin: 0 auto 1.5rem; max-width: 25rem; }
+.pie-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.mono-foto {
+  position: absolute; inset: 0 0 auto; padding: 1.25rem 0 3rem; color: #fff;
+  background: linear-gradient(rgba(20, 22, 0, .55), transparent);
+}
+.pie-nombres { font-family: var(--script); font-size: 2.4rem; color: var(--o-800); margin-bottom: .25rem; }
+.hashtag { color: var(--tinta-suave); }
+
+/* Monograma L | F (en la carta del sobre y en la foto final) */
+.carta-mono, .mono-foto { font-family: var(--serif); font-size: 2.4rem; letter-spacing: .1em; display: flex; justify-content: center; align-items: center; gap: .9rem; margin: 0; }
+.carta-mono span, .mono-foto span { width: 1px; height: 2.2rem; background: currentColor; }
+
+/* ---- Botones flotantes ---- */
+.flotante {
+  position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  background: var(--burdeos); color: var(--texto-claro); text-decoration: none;
+  padding: .85rem 1.3rem; border-radius: 999px; font-weight: 500;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5);
+  transition: opacity .3s, transform .3s;
+}
+.flotante.oculto { opacity: 0; transform: translateY(1rem); pointer-events: none; }
+.musica-flotante {
+  position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  width: 3rem; height: 3rem; border-radius: 50%; padding: .7rem; cursor: pointer;
+  border: 1px solid var(--linea); background: var(--papel); color: var(--o-500);
+  box-shadow: 0 10px 24px -12px rgba(39, 43, 0, .55);
+}
+.musica-flotante svg { width: 100%; height: 100%; display: block; }
+.musica-flotante.sonando { color: var(--burdeos); }
+@media (prefers-reduced-motion: no-preference) {
+  .musica-flotante.sonando svg { animation: latir 1.6s ease-in-out infinite; }
+}
+@keyframes latir { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* =========================================================
+   Pantallas grandes: la invitación usa todo el ancho
+   ========================================================= */
+@media (min-width: 900px) {
+  section, .portada, .pie { padding: 6rem 4rem; }
+  .accesos { padding: 6rem 4rem; }
+  h2 { font-size: 4.2rem; }
+  .cabeza { margin-bottom: 3rem; }
+
+  /* Portada: nombres y saludo a la izquierda, foto a la derecha, reproductor abajo */
+  .portada {
+    display: grid; grid-template-columns: 1fr minmax(0, 1fr); gap: 2rem 5rem; align-items: center;
+    grid-template-areas: "cabecera foto" "reproductor foto";
+    min-height: 100svh; padding: 4rem max(4rem, calc((100% - 1240px) / 2));
+  }
+  .portada-cabecera { grid-area: cabecera; align-self: end; }
+  .foto-portada { grid-area: foto; max-width: none; width: 100%; }
+  .foto-portada img { aspect-ratio: auto; height: min(84svh, 860px); }
+  .reproductor { grid-area: reproductor; align-self: start; margin-top: 0; }
+  .nombres { font-size: clamp(5rem, 7.5vw, 7.5rem); }
+  .ramita-portada { width: 300px; }
+  .portada-saludo { max-width: 32rem; margin-bottom: 0; }
+  .saludo-nombre { font-size: 3rem; }
+
+  /* Banda de la fecha */
+  .cuenta-frase { max-width: 40rem; font-size: 1.25rem; }
+  .fecha-fila { max-width: 34rem; }
+  .fecha-dia { font-size: 7rem; }
+  .cuenta-numeros { gap: 1.5rem; margin-bottom: 4.5rem; }
+  .cuenta-numeros div { min-width: 6rem; }
+  .cuenta-numeros b { font-size: 4.2rem; }
+  .cuenta-numeros span { font-size: .85rem; }
+  .cuenta-numeros i { font-size: 3.2rem; }
+
+  /* Accesos en una fila de cuatro */
+  .accesos ul { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; gap: .8rem; }
+  .accesos .principal { grid-column: span 4; }
+  .accesos a { min-height: 4.6rem; font-size: 1.02rem; padding: 1rem 1.2rem; }
+
+  .historia { max-width: 42rem; font-size: 1.15rem; }
+
+  .calendario { max-width: 34rem; font-size: 1.3rem; gap: .6rem .4rem; }
+  .calendario span { height: 3.2rem; }
+  .cal-boda svg { width: 3.8rem; height: 3.8rem; }
+
+  /* Fotos a lo ancho de la pantalla */
+  .fotos-2 img { aspect-ratio: auto; height: min(88svh, 900px); }
+  .fotos-1 img { aspect-ratio: auto; height: min(88svh, 900px); }
+
+  /* Ceremonia y recepción lado a lado */
+  .lugares { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1100px; margin: 0 auto; }
+  .lugares .ramita-separador { display: none; }
+  .lugar { max-width: none; }
+  .lugar-evento { font-size: 3.2rem; }
+  .lugar-hora { font-size: 2.4rem; }
+
+  .vestimenta { max-width: 36rem; gap: 3rem; }
+  .vest-figura svg { width: 5.5rem; height: 5.5rem; }
+
+  /* Hoteles en tres columnas */
+  .hoteles { grid-template-columns: repeat(3, 1fr); max-width: 1100px; margin: 0 auto; gap: 1.2rem; }
+
+  .regalo { max-width: 36rem; }
+  .tienda { font-size: 2.6rem; }
+
+  .col { max-width: 36rem; }
+  #preguntas details, #preguntas .cabeza ~ details { max-width: 44rem; margin-inline: auto; }
+
+  /* Cierre: foto a la izquierda, gracias y calendario a la derecha */
+  .pie { display: grid; grid-template-columns: minmax(0, 1fr) 1fr; gap: 1rem 5rem; align-items: center; padding-inline: max(4rem, calc((100% - 1240px) / 2));
+         grid-template-rows: 1fr auto auto auto 1fr;
+         grid-template-areas: "foto etiqueta" "foto gracias" "foto nombres" "foto hashtag" "foto botones"; }
+  .pie > .etiqueta { grid-area: etiqueta; align-self: end; }
+  .pie-gracias { grid-area: gracias; margin: 0; font-size: 4.2rem; }
+  .pie-foto { grid-area: foto; max-width: none; margin: 0; }
+  .pie-foto img { aspect-ratio: auto; height: min(84svh, 860px); }
+  .pie-nombres { grid-area: nombres; font-size: 3rem; }
+  .pie .hashtag { grid-area: hashtag; }
+  .pie .botones { grid-area: botones; align-self: start; }
+}
+
+/* ---- Comprobante de confirmación (boleto) ---- */
+#rsvp-resultado h3 { font-family: var(--script); font-size: 2.6rem; color: var(--o-700); margin-bottom: .4rem; }
+.boleto {
+  max-width: 22rem; margin: 1.5rem auto .5rem; text-align: center; border-radius: 10px; overflow: hidden;
+  background: var(--grano), var(--papel); box-shadow: 0 22px 40px -24px rgba(39, 43, 0, .7), 0 0 0 1px var(--linea);
+}
+.boleto-cabeza { background: var(--grano), var(--o-700); color: var(--o-100); padding: 1.2rem 1rem 1rem; }
+.boleto-novios { font-family: var(--script); font-size: 2.3rem; margin: 0; line-height: 1.1; }
+.boleto-fecha { margin: .2rem 0 0; font-size: .9rem; }
+/* Corte punteado entre la cabeza y el cuerpo, como un boleto */
+.boleto-cuerpo { position: relative; padding: 1.4rem 1.2rem 1.2rem; border-top: 2px dashed var(--linea); }
+.boleto-cuerpo::before, .boleto-cuerpo::after {
+  content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg);
+}
+.boleto-cuerpo::before { left: -10px; }
+.boleto-cuerpo::after { right: -10px; }
+.boleto-sello { margin: 0 0 .5rem; color: var(--burdeos); font-weight: 500; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; }
+.boleto-nombre { font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.2; margin: 0 0 .7rem; color: var(--o-900); }
+.boleto-pases { display: inline-block; background: var(--o-700); color: var(--o-100); border-radius: 999px; padding: .3rem .9rem; font-weight: 500; font-size: .9rem; margin: 0 0 1rem; }
+.boleto-lugares { display: grid; gap: .6rem; }
+.boleto-lugares div { display: grid; border-top: 1px solid var(--linea); padding-top: .6rem; }
+.boleto-hora { font-family: var(--serif); color: var(--burdeos); font-size: 1.2rem; }
+.boleto-evento { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--tinta-suave); }
+.boleto-lugar { font-weight: 500; }
+.boleto-nota { margin: .9rem 0 0; font-size: .85rem; color: var(--tinta-suave); }
+#rsvp-hecho > .btn { margin-top: 1.25rem; }
+/* Los textos del boleto no heredan el color gris de .hecho p */
+.hecho .boleto p { color: inherit; }
+.hecho .boleto .boleto-cabeza { color: var(--o-100); }
+.hecho .boleto .boleto-cuerpo { color: var(--o-900); }
+.hecho .boleto .boleto-sello { color: var(--burdeos); }
+.hecho .boleto .boleto-pases { color: var(--o-100); }
+.hecho .boleto .boleto-nota { color: var(--tinta-suave); }

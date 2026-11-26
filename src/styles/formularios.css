@@ -4,25 +4,25 @@ label, legend { display: block; font-weight: 400; margin-bottom: .35rem; font-si
 .sin-borde { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ayuda { font-size: .85rem; color: var(--tinta-suave); margin: .3rem 0 0; }
 
-input[type=text], input[type=tel], input[type=password], textarea, select {
-  width: 100%; font: inherit; font-weight: 300; color: var(--tinta);
-  background: var(--blanco); border: 1px solid var(--linea); border-radius: 2px; padding: .75rem .9rem;
+input[type=text], input[type=tel], input[type=email], input[type=password], textarea, select {
+  width: 100%; font: inherit; font-weight: 400; color: var(--tinta);
+  background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 2px; padding: .75rem .9rem;
 }
 textarea { min-height: 8rem; resize: vertical; }
 input:focus, textarea:focus, select:focus {
-  outline: none; border-color: var(--olivo-medio);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--olivo-medio) 25%, transparent);
+  outline: none; border-color: var(--acento);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent);
 }
 
 /* Opciones Sí / No como tarjetas */
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .opciones label {
   display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; cursor: pointer;
-  border: 1px solid var(--linea); background: var(--blanco); padding: .85rem; border-radius: 2px;
+  border: 1px solid var(--linea); background: var(--tarjeta); padding: .85rem; border-radius: 2px;
   transition: border-color .2s, background .2s;
 }
 .opciones input { position: absolute; opacity: 0; pointer-events: none; }
-.opciones label:has(input:checked) { border-color: var(--olivo); background: color-mix(in srgb, var(--salvia) 22%, var(--blanco)); font-weight: 500; }
+.opciones label:has(input:checked) { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 14%, var(--tarjeta)); font-weight: 500; }
 .opciones label:has(input:focus-visible) { outline: 2px solid var(--burdeos); outline-offset: 2px; }
 
 .saludo { font-family: var(--serif); font-size: 1.5rem; font-style: italic; text-align: center; margin-bottom: .25rem; }
@@ -36,12 +36,12 @@ input:focus, textarea:focus, select:focus {
 .hecho h3 { margin-bottom: .5rem; }
 
 /* Contador de acompañantes */
-.etiqueta { display: block; font-weight: 400; margin-bottom: .5rem; font-size: .98rem; }
-.contador-personas { display: inline-flex; align-items: center; border: 1px solid var(--linea); background: var(--blanco); border-radius: 999px; }
+.etiqueta-campo { display: block; font-weight: 400; margin-bottom: .5rem; font-size: .98rem; }
+.contador-personas { display: inline-flex; align-items: center; border: 1px solid var(--linea); background: var(--tarjeta); border-radius: 999px; }
 .contador-personas .paso {
   width: 3rem; height: 3rem; border: 0; background: transparent; color: var(--tinta);
   font: inherit; font-size: 1.4rem; cursor: pointer; border-radius: 50%;
 }
-.contador-personas .paso:hover:not(:disabled) { background: color-mix(in srgb, var(--salvia) 25%, transparent); }
+.contador-personas .paso:hover:not(:disabled) { background: color-mix(in srgb, var(--acento) 15%, transparent); }
 .contador-personas .paso:disabled { opacity: .3; cursor: not-allowed; }
 .contador-personas output { min-width: 2.5rem; text-align: center; font-family: var(--serif); font-size: 1.5rem; font-variant-numeric: tabular-nums; }

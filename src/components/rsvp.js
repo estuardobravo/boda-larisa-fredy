@@ -1,63 +1,38 @@
 import { boda } from '../config/boda.js';
-import { invitados } from '../config/invitados.js';
-import { esc, $ } from '../lib/html.js';
+import { esc, $, invitado, clave } from '../lib/html.js';
 import { enviar } from '../lib/api.js';
 import { local } from '../lib/storage.js';
 import { manejarFormulario, alternar } from '../lib/formulario.js';
+import { boletoHTML, guardarBoleto } from '../ui/boleto.js';
+import { urlGoogleCalendar } from '../ui/calendario.js';
 
-const { rsvp } = boda;
-
-/** Invitado según el link (?i=clave). Si no viene o no existe, es el link general. */
-function invitadoDelLink() {
-  const clave = new URLSearchParams(location.search).get('i');
-  return clave && Object.hasOwn(invitados, clave) ? invitados[clave] : null;
-}
-
-const invitado = invitadoDelLink();
-// Con link personalizado: pases menos la persona que confirma. Con link general: el máximo configurado.
-const maxAcompanantes = invitado ? Math.max(0, invitado.pases - 1) : rsvp.maxAcompanantesGeneral;
+/**
+ * Confirmación de asistencia.
+ * - La invitación ya trae sus pases: si confirman que sí, van todos los lugares asignados.
+ * - Al confirmar que sí, les sale un comprobante tipo boleto que pueden guardar como imagen.
+ */
+const { rsvp, calendario } = boda;
+const pases = invitado?.pases ?? 1;
+const nombreInvitacion = () => invitado?.nombre ?? '';
 const cerrado = () => Date.now() > new Date(rsvp.limite).getTime();
 
 function saludo() {
-  if (!invitado) return { titulo: '¡Te esperamos!', detalle: '' };
-  const { nombre, pases } = invitado;
+  if (!invitado) {
+    return { titulo: '¡Te esperamos!', detalle: 'Si te llegó un link personal, usalo para confirmar a todos los de tu invitación.' };
+  }
   return {
-    titulo: `¡Hola, ${nombre}!`,
+    titulo: `¡Hola, ${invitado.nombre}!`,
     detalle: pases === 1 ? 'Tenemos 1 lugar reservado para vos.' : `Tenemos ${pases} lugares reservados para ustedes.`
   };
-}
-
-const textoTotal = n =>
-  n === 0 ? 'Solo vos.' : `En total van ${n + 1} personas, contándote a vos.`;
-
-function bloqueAcompanantes() {
-  if (maxAcompanantes === 0) {
-    return `<p class="ayuda">Tu invitación es personal, para 1 persona.</p>`;
-  }
-  return `
-    <div>
-      <span class="etiqueta" id="r-acomp-etiqueta">¿Cuántos acompañantes llevás?</span>
-      <div class="contador-personas" role="group" aria-labelledby="r-acomp-etiqueta">
-        <button type="button" class="paso" data-paso="-1" aria-label="Quitar un acompañante" disabled>−</button>
-        <output id="r-acomp-num" aria-live="polite">0</output>
-        <button type="button" class="paso" data-paso="1" aria-label="Agregar un acompañante">+</button>
-      </div>
-      <input type="hidden" name="numAcompanantes" value="0">
-      <p class="ayuda" id="r-total">${textoTotal(0)} Podés llevar hasta ${maxAcompanantes} ${maxAcompanantes === 1 ? 'acompañante' : 'acompañantes'}.</p>
-    </div>
-    <div id="bloque-nombres" hidden>
-      <label for="r-acompanantes">Nombres de tus acompañantes</label>
-      <input type="text" id="r-acompanantes" name="acompanantes" maxlength="300" placeholder="Separados por coma">
-    </div>`;
 }
 
 export default {
   render() {
     const { titulo, detalle } = saludo();
     return `
-      <section id="confirmar">
+      <section id="confirmar" class="papel">
         <div class="col">
-          <div class="cabeza"><h2>Confirmá tu asistencia</h2></div>
+          <div class="cabeza"><p class="etiqueta">Confirmación</p><h2>¿Nos acompañás?</h2></div>
           <p class="saludo">${esc(titulo)}</p>
           <p class="pases">${esc(detalle)}</p>
 
@@ -66,38 +41,34 @@ export default {
           </div>
 
           <div id="rsvp-hecho" class="hecho" hidden>
-            <h3>¡Gracias por confirmar!</h3>
-            <p id="rsvp-hecho-texto"></p>
-            <button class="btn" type="button" id="rsvp-otra">Enviar otra confirmación</button>
+            <div id="rsvp-resultado"></div>
+            <button class="btn" type="button" id="rsvp-otra">Cambiar mi respuesta</button>
           </div>
 
           <form id="form-rsvp" novalidate>
             <div>
               <label for="r-nombre">Tu nombre completo</label>
               <input type="text" id="r-nombre" name="nombre" autocomplete="name" maxlength="120" required
-                     value="${invitado && !invitado.nombre.startsWith('Familia') ? esc(invitado.nombre) : ''}">
+                     value="${invitado?.pases === 1 ? esc(invitado.nombre) : ''}">
             </div>
 
             <fieldset class="sin-borde">
               <legend>¿Vas a acompañarnos?</legend>
               <div class="opciones">
-                <label><input type="radio" name="asistencia" value="Sí" required><span>Sí, ahí estaré</span></label>
+                <label><input type="radio" name="asistencia" value="Sí" required><span>${pases > 1 ? 'Sí, ahí estaremos' : 'Sí, ahí estaré'}</span></label>
                 <label><input type="radio" name="asistencia" value="No"><span>No podré ir</span></label>
               </div>
             </fieldset>
 
-            <div id="bloque-si" class="grupo">
-              ${bloqueAcompanantes()}
-              <div>
-                <label for="r-restricciones">¿Alguna alergia o restricción de comida?</label>
-                <input type="text" id="r-restricciones" name="restricciones" maxlength="300"
-                       placeholder="Por ejemplo: vegetariano, alergia al maní">
-              </div>
+            <div id="bloque-si">
+              <label for="r-restricciones">¿Alguna alergia o restricción de comida?</label>
+              <input type="text" id="r-restricciones" name="restricciones" maxlength="300"
+                     placeholder="Por ejemplo: vegetariano, alergia al maní">
             </div>
 
             <div>
               <label for="r-telefono">Tu WhatsApp</label>
-              <input type="tel" id="r-telefono" name="telefono" autocomplete="tel" maxlength="30">
+              <input type="tel" id="r-telefono" name="telefono" autocomplete="tel" inputmode="tel" maxlength="30">
               <p class="ayuda">Opcional. Solo para avisarte si hay algún cambio.</p>
             </div>
 
@@ -112,6 +83,7 @@ export default {
   montar() {
     const form = $('#form-rsvp');
     const hecho = $('#rsvp-hecho');
+    const resultado = $('#rsvp-resultado');
     const bloqueSi = $('#bloque-si');
 
     if (cerrado()) {
@@ -120,39 +92,43 @@ export default {
       return;
     }
 
-    // ---- Contador de acompañantes (0 a maxAcompanantes) ----
-    const campoNum = form.elements.numAcompanantes;
-    const fijarAcompanantes = n => {
-      if (!campoNum) return;
-      const valor = Math.min(maxAcompanantes, Math.max(0, n));
-      campoNum.value = valor;
-      $('#r-acomp-num').textContent = valor;
-      $('[data-paso="-1"]', form).disabled = valor === 0;
-      $('[data-paso="1"]', form).disabled = valor === maxAcompanantes;
-      $('#r-total').textContent = `${textoTotal(valor)} Podés llevar hasta ${maxAcompanantes} ${maxAcompanantes === 1 ? 'acompañante' : 'acompañantes'}.`;
-      $('#bloque-nombres').hidden = valor === 0;
-    };
-    form.querySelectorAll('.paso').forEach(b =>
-      b.addEventListener('click', () => fijarAcompanantes(Number(campoNum.value) + Number(b.dataset.paso)))
-    );
-
     form.addEventListener('change', e => {
       if (e.target.name === 'asistencia') bloqueSi.hidden = e.target.value === 'No';
     });
 
-    const mostrarHecho = asistencia => {
-      $('#rsvp-hecho-texto').textContent = asistencia === 'No'
-        ? 'Lamentamos que no puedas acompañarnos. Te vamos a extrañar.'
-        : 'Ya te tenemos en la lista. Nos vemos el 9 de enero.';
+    const mostrarHecho = info => {
+      if (info.asistencia === 'No') {
+        resultado.innerHTML = `
+          <h3>Gracias por avisarnos</h3>
+          <p>Lamentamos que no puedas acompañarnos. Te vamos a extrañar.</p>`;
+      } else {
+        resultado.innerHTML = `
+          <h3>¡Gracias por confirmar!</h3>
+          <p>Guardá tu comprobante para tenerlo a mano el día de la boda.</p>
+          ${boletoHTML({ nombre: info.nombre, pases: info.pases })}
+          <div class="botones centrados">
+            <button class="btn lleno" type="button" id="guardar-boleto">Guardar como imagen</button>
+            <a class="btn" href="${esc(urlGoogleCalendar(calendario))}" target="_blank" rel="noopener">Agregar al calendario</a>
+          </div>`;
+        $('#guardar-boleto').addEventListener('click', async e => {
+          const b = e.currentTarget;
+          b.disabled = true;
+          b.textContent = 'Preparando imagen…';
+          try { await guardarBoleto(info); } finally {
+            b.disabled = false;
+            b.textContent = 'Guardar como imagen';
+          }
+        });
+      }
       alternar(form, hecho, true);
     };
 
+    // Si ya confirmó antes en este celular, le mostramos su comprobante
     const anterior = local.get('rsvp-enviado');
-    if (anterior) mostrarHecho(anterior);
+    if (anterior && typeof anterior === 'object' && anterior.clave === (clave || '')) mostrarHecho(anterior);
 
     $('#rsvp-otra').addEventListener('click', () => {
       form.reset();
-      fijarAcompanantes(0);
       bloqueSi.hidden = false;
       alternar(form, hecho, false);
     });
@@ -162,22 +138,27 @@ export default {
         if (!d.nombre) return 'Escribí tu nombre para confirmar.';
         if (!d.asistencia) return 'Elegí si vas a poder ir.';
       },
-      accion: d => {
-        const acompanantes = Number(d.numAcompanantes || 0);
-        const datos = {
+      accion: d =>
+        enviar('rsvp', {
           nombre: d.nombre,
           asistencia: d.asistencia,
-          personas: String(d.asistencia === 'No' ? 0 : acompanantes + 1),
-          acompanantes: d.asistencia === 'No' || acompanantes === 0 ? '' : d.acompanantes || '',
+          personas: String(d.asistencia === 'No' ? 0 : pases),
+          acompanantes: '',
           restricciones: d.asistencia === 'No' ? '' : d.restricciones || '',
           telefono: d.telefono || '',
-          invitacion: invitado ? `${invitado.nombre} (${invitado.pases} pases)` : 'Link general'
-        };
-        return enviar('rsvp', datos);
-      },
+          invitacion: invitado
+            ? `${invitado.nombre} (${pases} ${pases === 1 ? 'pase' : 'pases'}) · de parte de ${invitado.lado}`
+            : 'Link general'
+        }),
       exito: d => {
-        local.set('rsvp-enviado', d.asistencia);
-        mostrarHecho(d.asistencia);
+        const info = {
+          clave: clave || '',
+          asistencia: d.asistencia,
+          nombre: nombreInvitacion() || d.nombre,
+          pases
+        };
+        local.set('rsvp-enviado', info);
+        mostrarHecho(info);
       },
       errorRed: 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'
     });

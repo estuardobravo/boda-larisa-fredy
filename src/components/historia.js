@@ -1,7 +1,7 @@
 import { boda } from '../config/boda.js';
-import { esc, falta, seccion } from '../lib/html.js';
+import { esc, seccion } from '../lib/html.js';
 
-const { historia, cancion } = boda;
+const { historia } = boda;
 
 export default {
   render: () =>
@@ -12,12 +12,6 @@ export default {
       contenido: `
         <div class="historia">
           ${historia.parrafos.map(p => `<p>${esc(p)}</p>`).join('')}
-          <div class="cancion">
-            <small>Nuestra canción</small>
-            <span class="titulo-cancion">${esc(cancion.titulo)}</span>
-            <small>${esc(cancion.artista)}</small><br>
-            ${falta(cancion.pendiente)}
-          </div>
         </div>`
     })
 };

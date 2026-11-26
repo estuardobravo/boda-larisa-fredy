@@ -1,8 +1,8 @@
 import { esc } from '../lib/html.js';
 
 const TONOS = {
-  burdeos: { base: '#561519', aro: '#7A2C31', centro: '#3E0D10', letra: '#EADCC4' },
-  olivo: { base: '#4D4A2A', aro: '#6E6A43', centro: '#35321B', letra: '#EADCC4' }
+  burdeos: { base: '#561519', aro: '#7A2C31', centro: '#3E0D10', letra: '#f8fbca' },
+  olivo: { base: '#54582f', aro: '#6d7146', centro: '#3d4120', letra: '#f8fbca' }
 };
 
 /** Sello de lacre con las iniciales. Borde irregular para que se vea hecho a mano. */

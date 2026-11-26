@@ -29,7 +29,7 @@ function playlist() {
 
 export default {
   render: () => `
-    <section id="canciones">
+    <section id="canciones" class="papel">
       <div class="col">
         <div class="cabeza">
           <h2>La música</h2>

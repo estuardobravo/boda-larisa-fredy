@@ -15,7 +15,7 @@ export default {
           <h2>Buzón para los novios</h2>
           <p>Escribiles unas palabras. Tu mensaje queda sellado y ${esc(novios.ella)} y ${esc(novios.el)} lo van a abrir hasta el día de la boda.</p>
         </div>
-        <div class="sobre">
+        <div class="buzon-carta">
           ${sello(novios.iniciales, 'sello', 'olivo')}
           <div id="buzon-hecho" class="hecho" hidden>
             <h3>Mensaje sellado</h3>

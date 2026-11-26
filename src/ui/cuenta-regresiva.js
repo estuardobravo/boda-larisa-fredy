@@ -15,7 +15,8 @@ export function iniciarCuenta(contenedor, fechaISO) {
     for (const [u, ms] of UNIDADES) {
       const valor = Math.floor(restante / ms);
       restante -= valor * ms;
-      if (nodos[u].textContent !== String(valor)) nodos[u].textContent = valor;
+      const texto = u === "d" ? String(valor) : String(valor).padStart(2, "0");
+      if (nodos[u].textContent !== texto) nodos[u].textContent = texto;
     }
   };
   tick();

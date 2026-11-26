@@ -45,3 +45,11 @@ export function dibujarRama(svg, hojas = 15) {
     }
   }
 }
+
+/** Dibuja todas las ramitas decorativas de la página (sin animación). */
+export function dibujarRamitas(raiz = document) {
+  raiz.querySelectorAll('svg.ramita:not(.lista)').forEach(svg => {
+    dibujarRama(svg, 11);
+    svg.classList.add('lista');
+  });
+}
