@@ -4,11 +4,11 @@ import { iconos } from '../ui/iconos.js';
 /** Atajos justo después del inicio para no tener que bajar toda la página. */
 const ATAJOS = [
   { destino: 'confirmar', texto: 'Confirmar asistencia', icono: 'confirmar', principal: true },
+  { destino: 'gran-dia', texto: 'Calendario', icono: 'horario' },
   { destino: 'lugares', texto: 'Horario y lugares', icono: 'lugar' },
   { destino: 'vestimenta', texto: 'Vestimenta', icono: 'vestimenta' },
   { destino: 'historia', texto: 'Nuestra historia', icono: 'corazon' },
   { destino: 'buzon', texto: 'Mensaje a los novios', icono: 'mensaje' },
-  { destino: 'canciones', texto: 'Sugerir canciones', icono: 'musica' },
   { destino: 'regalos', texto: 'Mesa de regalos', icono: 'regalo' },
   { destino: 'hospedaje', texto: 'Hospedaje', icono: 'hotel' },
   { destino: 'preguntas', texto: 'Preguntas', icono: 'preguntas' }

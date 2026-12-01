@@ -14,7 +14,6 @@ import Hospedaje from './components/hospedaje.js';
 import Regalos from './components/regalos.js';
 import Rsvp from './components/rsvp.js';
 import Buzon from './components/buzon.js';
-import Canciones from './components/canciones.js';
 import Preguntas from './components/preguntas.js';
 import Pie from './components/pie.js';
 import Novios from './components/novios.js';
@@ -42,7 +41,6 @@ const invitacion = [
   fotos(['arco', 'sonrisa']),
   Rsvp,
   Buzon,
-  Canciones,
   Preguntas,
   Pie
 ];

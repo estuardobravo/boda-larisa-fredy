@@ -72,8 +72,8 @@ h2 { font-family: var(--script); font-size: clamp(2.8rem, 11vw, 3.5rem); color: 
 .btn.lleno:hover { background: var(--o-800); border-color: var(--o-800); }
 .btn.claro { border-color: var(--o-100); color: var(--o-100); }
 .btn.claro:hover { background: var(--o-100); color: var(--o-700); }
-#confirmar .btn.lleno, #canciones .btn.lleno { background: var(--burdeos); border-color: var(--burdeos); color: var(--texto-claro); }
-#confirmar .btn.lleno:hover, #canciones .btn.lleno:hover { background: var(--burdeos-hover); border-color: var(--burdeos-hover); }
+#confirmar .btn.lleno { background: var(--burdeos); border-color: var(--burdeos); color: var(--texto-claro); }
+#confirmar .btn.lleno:hover { background: var(--burdeos-hover); border-color: var(--burdeos-hover); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 
 /* Avisos de información pendiente */
