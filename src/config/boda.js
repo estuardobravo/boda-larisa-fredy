@@ -25,12 +25,6 @@ export const boda = {
 
   buzon: { abreTexto: '9 de enero de 2027' },
 
-  spotify: {
-    // Pegá aquí el link de la playlist (Spotify → Compartir → Copiar enlace)
-    playlistUrl: '',
-    pendiente: 'Falta: crear la playlist en Spotify'
-  },
-
   hashtag: { texto: '#LarisaYFredy' },
 
   logo: { olivo: './logo-olivo.png', crema: './logo-crema.png', alt: 'Logo de Larisa y Fredy, 09.01.27' },

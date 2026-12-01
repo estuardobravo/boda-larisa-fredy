@@ -8,7 +8,7 @@ const ATAJOS = [
   { destino: 'vestimenta', texto: 'Vestimenta', icono: 'vestimenta' },
   { destino: 'historia', texto: 'Nuestra historia', icono: 'corazon' },
   { destino: 'buzon', texto: 'Mensaje a los novios', icono: 'mensaje' },
-  { destino: 'canciones', texto: 'Música y playlist', icono: 'musica' },
+  { destino: 'canciones', texto: 'Sugerir canciones', icono: 'musica' },
   { destino: 'regalos', texto: 'Mesa de regalos', icono: 'regalo' },
   { destino: 'hospedaje', texto: 'Hospedaje', icono: 'hotel' },
   { destino: 'preguntas', texto: 'Preguntas', icono: 'preguntas' }

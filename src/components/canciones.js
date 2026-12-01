@@ -1,41 +1,15 @@
-import { boda } from '../config/boda.js';
-import { esc, falta, $ } from '../lib/html.js';
+import { $ } from '../lib/html.js';
 import { enviar } from '../lib/api.js';
 import { manejarFormulario, alternar } from '../lib/formulario.js';
-
-const { spotify } = boda;
-
-/** Saca el ID de un link como https://open.spotify.com/playlist/37i9dQZF1DX...?si=... */
-const idPlaylist = url => url.match(/playlist\/([A-Za-z0-9]+)/)?.[1] ?? '';
-
-function playlist() {
-  const id = idPlaylist(spotify.playlistUrl);
-  if (!id) {
-    return `
-      <div class="playlist vacia">
-        <p class="playlist-titulo">Playlist de la boda</p>
-        <p class="suave">Aquí va a aparecer la playlist para que la escuche y la guarde en su Spotify.</p>
-        ${falta(spotify.pendiente)}
-      </div>`;
-  }
-  return `
-    <div class="playlist">
-      <iframe title="Playlist de la boda en Spotify" loading="lazy"
-        src="https://open.spotify.com/embed/playlist/${esc(id)}?utm_source=generator"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-      <a class="btn lleno" href="https://open.spotify.com/playlist/${esc(id)}" target="_blank" rel="noopener">Guardar en mi Spotify</a>
-    </div>`;
-}
 
 export default {
   render: () => `
     <section id="canciones" class="papel">
       <div class="col">
         <div class="cabeza">
-          <h2>La música</h2>
-          <p>Escuche la playlist de la boda y sugiera lo que quiere bailar. Se la pasamos al DJ.</p>
+          <h2>¿Qué quiere bailar?</h2>
+          <p class="cabeza-intro">Sugiera una canción y se la pasamos al DJ.</p>
         </div>
-        ${playlist()}
         <div id="cancion-hecho" class="hecho" hidden>
           <h3>¡Anotada!</h3>
           <p>Si suena en la fiesta, ya sabe que fue por usted.</p>
