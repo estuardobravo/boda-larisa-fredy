@@ -60,7 +60,7 @@ export default {
           estado.textContent = 'La clave no es correcta.';
         }
       } catch {
-        estado.textContent = 'No se pudo abrir el buzón. Revisá la conexión.';
+        estado.textContent = 'No se pudo abrir el buzón. Revisen la conexión.';
       }
     });
   }

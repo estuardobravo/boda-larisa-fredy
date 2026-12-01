@@ -9,7 +9,7 @@ const { frase, novios, rsvp } = boda;
 export default {
   render: () => `
     <section class="cuenta banda" id="cuenta-regresiva" aria-label="Fecha y cuenta regresiva">
-      <p class="cuenta-frase">${esc(frase)}, te invitamos a celebrar nuestra unión.</p>
+      <p class="cuenta-frase">${esc(frase)}, los invitamos a celebrar nuestra unión.</p>
 
       <div class="fecha-grande">
         <p class="fecha-mes">Enero</p>

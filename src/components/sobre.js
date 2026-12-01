@@ -23,14 +23,14 @@ export default {
   render: () => `
     <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titulo">
       <div class="intro-arriba">
+        <img class="intro-logo" src="${esc(boda.logo.olivo)}" alt="">
         <p class="intro-nombres" id="intro-titulo">${esc(novios.ella)} <span>&amp;</span> ${esc(novios.el)}</p>
-        <p class="intro-fecha">09 · 01 · 2027</p>
       </div>
 
       <div class="sobre">
         <div class="sobre-fondo"></div>
         <div class="sobre-carta" aria-hidden="true">
-          <p class="carta-mono">L<span></span>F</p>
+          <img class="carta-logo" src="${esc(boda.logo.olivo)}" alt="">
           <p class="carta-titulo">¡Nos casamos!</p>
         </div>
         <div class="sobre-frente">
@@ -45,7 +45,7 @@ export default {
         </button>
       </div>
 
-      <p class="intro-pista">Tocá el sello para abrir tu invitación</p>
+      <p class="intro-pista">Toque el sello para abrir su invitación</p>
     </div>`,
 
   montar() {

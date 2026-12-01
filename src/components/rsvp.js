@@ -18,11 +18,11 @@ const cerrado = () => Date.now() > new Date(rsvp.limite).getTime();
 
 function saludo() {
   if (!invitado) {
-    return { titulo: '¡Te esperamos!', detalle: 'Si te llegó un link personal, usalo para confirmar a todos los de tu invitación.' };
+    return { titulo: '¡Lo esperamos!', detalle: 'Si le llegó un link personal, úselo para confirmar a todos los de su invitación.' };
   }
   return {
     titulo: `¡Hola, ${invitado.nombre}!`,
-    detalle: pases === 1 ? 'Tenemos 1 lugar reservado para vos.' : `Tenemos ${pases} lugares reservados para ustedes.`
+    detalle: pases === 1 ? 'Tenemos 1 lugar reservado para usted.' : `Tenemos ${pases} lugares reservados para ustedes.`
   };
 }
 
@@ -32,12 +32,12 @@ export default {
     return `
       <section id="confirmar" class="papel">
         <div class="col">
-          <div class="cabeza"><p class="etiqueta">Confirmación</p><h2>¿Nos acompañás?</h2></div>
+          <div class="cabeza"><p class="etiqueta">Confirmación</p><h2>¿Nos acompaña?</h2></div>
           <p class="saludo">${esc(titulo)}</p>
           <p class="pases">${esc(detalle)}</p>
 
           <div id="rsvp-cerrado" class="hecho" hidden>
-            <p>Las confirmaciones cerraron el ${esc(rsvp.limiteTexto)}. Si necesitás hacer un cambio, escribile directamente a los novios.</p>
+            <p>Las confirmaciones cerraron el ${esc(rsvp.limiteTexto)}. Si necesita hacer un cambio, escríbales directamente a los novios.</p>
           </div>
 
           <div id="rsvp-hecho" class="hecho" hidden>
@@ -47,13 +47,13 @@ export default {
 
           <form id="form-rsvp" novalidate>
             <div>
-              <label for="r-nombre">Tu nombre completo</label>
+              <label for="r-nombre">Su nombre completo</label>
               <input type="text" id="r-nombre" name="nombre" autocomplete="name" maxlength="120" required
                      value="${invitado?.pases === 1 ? esc(invitado.nombre) : ''}">
             </div>
 
             <fieldset class="sin-borde">
-              <legend>¿Vas a acompañarnos?</legend>
+              <legend>¿Nos va a acompañar?</legend>
               <div class="opciones">
                 <label><input type="radio" name="asistencia" value="Sí" required><span>${pases > 1 ? 'Sí, ahí estaremos' : 'Sí, ahí estaré'}</span></label>
                 <label><input type="radio" name="asistencia" value="No"><span>No podré ir</span></label>
@@ -67,9 +67,9 @@ export default {
             </div>
 
             <div>
-              <label for="r-telefono">Tu WhatsApp</label>
+              <label for="r-telefono">Su WhatsApp</label>
               <input type="tel" id="r-telefono" name="telefono" autocomplete="tel" inputmode="tel" maxlength="30">
-              <p class="ayuda">Opcional. Solo para avisarte si hay algún cambio.</p>
+              <p class="ayuda">Opcional. Solo para avisarle si hay algún cambio.</p>
             </div>
 
             <button class="btn lleno" type="submit">Confirmar asistencia</button>
@@ -100,14 +100,14 @@ export default {
       if (info.asistencia === 'No') {
         resultado.innerHTML = `
           <h3>Gracias por avisarnos</h3>
-          <p>Lamentamos que no puedas acompañarnos. Te vamos a extrañar.</p>`;
+          <p>Lamentamos que no pueda acompañarnos. Lo vamos a extrañar.</p>`;
       } else {
         resultado.innerHTML = `
           <h3>¡Gracias por confirmar!</h3>
-          <p>Guardá tu comprobante para tenerlo a mano el día de la boda.</p>
+          <p>Su confirmación ya les llegó a los novios. Este comprobante es para usted: descárguelo y téngalo a mano el día de la boda.</p>
           ${boletoHTML({ nombre: info.nombre, pases: info.pases })}
           <div class="botones centrados">
-            <button class="btn lleno" type="button" id="guardar-boleto">Guardar como imagen</button>
+            <button class="btn lleno" type="button" id="guardar-boleto">Descargar mi comprobante</button>
             <a class="btn" href="${esc(urlGoogleCalendar(calendario))}" target="_blank" rel="noopener">Agregar al calendario</a>
           </div>`;
         $('#guardar-boleto').addEventListener('click', async e => {
@@ -116,7 +116,7 @@ export default {
           b.textContent = 'Preparando imagen…';
           try { await guardarBoleto(info); } finally {
             b.disabled = false;
-            b.textContent = 'Guardar como imagen';
+            b.textContent = 'Descargar mi comprobante';
           }
         });
       }
@@ -135,8 +135,8 @@ export default {
 
     manejarFormulario(form, {
       validar: d => {
-        if (!d.nombre) return 'Escribí tu nombre para confirmar.';
-        if (!d.asistencia) return 'Elegí si vas a poder ir.';
+        if (!d.nombre) return 'Escriba su nombre para confirmar.';
+        if (!d.asistencia) return 'Elija si va a poder ir.';
       },
       accion: d =>
         enviar('rsvp', {
@@ -160,7 +160,7 @@ export default {
         local.set('rsvp-enviado', info);
         mostrarHecho(info);
       },
-      errorRed: 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'
+      errorRed: 'No se pudo enviar. Revise su conexión e intente de nuevo.'
     });
   }
 };

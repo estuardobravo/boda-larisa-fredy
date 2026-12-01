@@ -33,4 +33,4 @@ export const ramita = (clase = '') => `<svg class="ramita ${clase}" viewBox="0 0
 import { invitados } from '../config/invitados.js';
 export const clave = new URLSearchParams(location.search).get('i');
 export const invitado = clave && Object.hasOwn(invitados, clave) ? invitados[clave] : null;
-export const textoPases = p => (p === 1 ? '1 lugar reservado para vos' : `${p} lugares reservados para ustedes`);
+export const textoPases = p => (p === 1 ? '1 lugar reservado para usted' : `${p} lugares reservados para ustedes`);

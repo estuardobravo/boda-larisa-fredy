@@ -7,7 +7,7 @@ export const fotos = (claves, id = '') => ({
     <div class="fotos fotos-${claves.length}" ${id ? `id="${id}"` : ''}>
       ${claves.map(k => {
         const f = boda.fotos[k];
-        return `<figure><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" decoding="async"></figure>`;
+        return `<figure class="con-logo"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" decoding="async"><img class="foto-logo" src="${esc(boda.logo.crema)}" alt="" aria-hidden="true"></figure>`;
       }).join('')}
     </div>`
 });

@@ -13,13 +13,13 @@ export default {
       <div class="col">
         <div class="cabeza">
           <h2>Buzón para los novios</h2>
-          <p>Escribiles unas palabras. Tu mensaje queda sellado y ${esc(novios.ella)} y ${esc(novios.el)} lo van a abrir hasta el día de la boda.</p>
+          <p>Escríbales unas palabras. Su mensaje queda sellado y ${esc(novios.ella)} y ${esc(novios.el)} lo van a abrir hasta el día de la boda.</p>
         </div>
         <div class="buzon-carta">
           ${sello(novios.iniciales, 'sello', 'olivo')}
           <div id="buzon-hecho" class="hecho" hidden>
             <h3>Mensaje sellado</h3>
-            <p>Los novios lo van a leer el ${esc(buzon.abreTexto.replace(/ de \d{4}$/, ''))}. ¡Gracias por tomarte el tiempo!</p>
+            <p>Los novios lo van a leer el ${esc(buzon.abreTexto.replace(/ de \d{4}$/, ''))}. ¡Gracias por tomarse el tiempo!</p>
             <button class="btn" type="button" id="buzon-otro">Escribir otro mensaje</button>
           </div>
           <form id="form-buzon" novalidate>
@@ -28,7 +28,7 @@ export default {
               <input type="text" id="b-nombre" name="nombre" maxlength="120" required>
             </div>
             <div>
-              <label for="b-mensaje">Tu mensaje</label>
+              <label for="b-mensaje">Su mensaje</label>
               <textarea id="b-mensaje" name="mensaje" maxlength="${MAX}" required
                 placeholder="Un deseo, un consejo para el matrimonio, un recuerdo con ellos…"></textarea>
               <p class="contador"><span id="b-cuenta">0</span> / ${MAX}</p>
@@ -57,7 +57,7 @@ export default {
 
     manejarFormulario(form, {
       enviando: 'Sellando…',
-      validar: d => (!d.nombre || !d.mensaje ? 'Escribí tu nombre y tu mensaje antes de sellarlo.' : null),
+      validar: d => (!d.nombre || !d.mensaje ? 'Escriba su nombre y su mensaje antes de sellarlo.' : null),
       accion: d => enviar('mensaje', d),
       exito: () => {
         alternar(form, hecho, true);
@@ -65,7 +65,7 @@ export default {
         void elSello.getBoundingClientRect(); // reinicia la animación
         elSello.classList.add('sellando');
       },
-      errorRed: 'No se pudo sellar el mensaje. Revisá tu conexión e intentá de nuevo.'
+      errorRed: 'No se pudo sellar el mensaje. Revise su conexión e intente de nuevo.'
     });
   }
 };

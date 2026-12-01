@@ -14,7 +14,7 @@ function playlist() {
     return `
       <div class="playlist vacia">
         <p class="playlist-titulo">Playlist de la boda</p>
-        <p class="suave">Aquí va a aparecer la playlist para que la escuchés y la guardés en tu Spotify.</p>
+        <p class="suave">Aquí va a aparecer la playlist para que la escuche y la guarde en su Spotify.</p>
         ${falta(spotify.pendiente)}
       </div>`;
   }
@@ -33,12 +33,12 @@ export default {
       <div class="col">
         <div class="cabeza">
           <h2>La música</h2>
-          <p>Escuchá la playlist de la boda y sugerí lo que querés bailar. Se la pasamos al DJ.</p>
+          <p>Escuche la playlist de la boda y sugiera lo que quiere bailar. Se la pasamos al DJ.</p>
         </div>
         ${playlist()}
         <div id="cancion-hecho" class="hecho" hidden>
           <h3>¡Anotada!</h3>
-          <p>Si suena en la fiesta, ya sabés que fue por vos.</p>
+          <p>Si suena en la fiesta, ya sabe que fue por usted.</p>
           <button class="btn" type="button" id="cancion-otra">Sugerir otra</button>
         </div>
         <form id="form-cancion" novalidate>
@@ -48,7 +48,7 @@ export default {
                    placeholder="Por ejemplo: Vivir mi vida, Marc Anthony">
           </div>
           <div>
-            <label for="c-nombre">Tu nombre</label>
+            <label for="c-nombre">Su nombre</label>
             <input type="text" id="c-nombre" name="nombre" maxlength="120">
             <p class="ayuda">Opcional.</p>
           </div>
@@ -64,10 +64,10 @@ export default {
     $('#cancion-otra').addEventListener('click', () => { form.reset(); alternar(form, hecho, false); });
 
     manejarFormulario(form, {
-      validar: d => (!d.cancion ? 'Escribí la canción que querés escuchar.' : null),
+      validar: d => (!d.cancion ? 'Escriba la canción que quiere escuchar.' : null),
       accion: d => enviar('cancion', d),
       exito: () => alternar(form, hecho, true),
-      errorRed: 'No se pudo enviar. Intentá de nuevo.'
+      errorRed: 'No se pudo enviar. Intente de nuevo.'
     });
   }
 };

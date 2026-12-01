@@ -10,11 +10,11 @@ const { novios, hashtag, calendario, fotos } = boda;
 export default {
   render: () => `
     <footer class="pie papel">
-      <p class="etiqueta">Esperamos contar con ${invitado && invitado.pases > 1 ? 'su' : 'tu'} presencia</p>
+      <p class="etiqueta">Esperamos contar con su presencia</p>
       <p class="pie-gracias">¡Muchas gracias!</p>
-      <figure class="pie-foto">
+      <figure class="pie-foto con-logo">
         <img src="${esc(fotos.final.src)}" alt="${esc(fotos.final.alt)}" loading="lazy" decoding="async">
-        <figcaption class="mono-foto">L<span></span>F</figcaption>
+        <img class="foto-logo" src="${esc(boda.logo.crema)}" alt="" aria-hidden="true">
       </figure>
       <p class="pie-nombres">${esc(novios.ella)} &amp; ${esc(novios.el)}</p>
       <p class="hashtag">${esc(hashtag.texto)} ${falta(hashtag.pendiente)}</p>

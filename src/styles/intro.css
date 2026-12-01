@@ -6,9 +6,9 @@
   padding: 1.5rem; text-align: center;
   background: var(--grano), var(--o-300); color: var(--o-900);
 }
-.intro-nombres { font-family: var(--script); font-size: clamp(3.2rem, 14vw, 4.6rem); line-height: 1; margin: 0; color: var(--o-800); }
+.intro-logo { display: block; width: clamp(96px, 24vw, 140px); height: auto; margin: 0 auto .4rem; }
+.intro-nombres { font-family: var(--script); font-size: clamp(2.4rem, 10vw, 3.4rem); line-height: 1; margin: 0; color: var(--o-800); }
 .intro-nombres span { color: var(--burdeos); }
-.intro-fecha { font-family: var(--serif); letter-spacing: .3em; margin: .6rem 0 0; font-size: 1rem; color: var(--o-800); }
 .intro-pista { margin: 0; font-weight: 500; color: var(--o-800); }
 
 /* El sobre: fondo, carta, frente con bolsillo, solapa y sello */
@@ -24,6 +24,7 @@
   background: var(--grano), var(--papel); color: var(--o-700); border-radius: 2px;
   display: grid; place-content: center; gap: .25rem;
 }
+.carta-logo { display: block; height: clamp(6rem, 22vw, 9rem); width: auto; margin: 0 auto; justify-self: center; }
 .carta-titulo { font-family: var(--script); font-size: clamp(2rem, 8vw, 2.6rem); color: var(--burdeos); margin: 0; }
 .sobre-frente {
   position: absolute; inset: 0; z-index: 3; border-radius: 4px;
