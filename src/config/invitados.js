@@ -33,13 +33,13 @@ export const invitados = {
   'fernando-solorzano': { nombre: 'Fernando Solórzano', pases: 1, lado: 'Larisa' },
 
   // ---- De parte de Fredy (34 invitaciones, 86 pases) ----
-  'mama-icha': { nombre: 'Mamá Icha, Papá Beto y familia', pases: 5, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
-  'papi-mami': { nombre: 'Papi y Mami', pases: 2, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
-  'diego-marilyn': { nombre: 'Diego, Marilyn y familia', pases: 6, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
-  'angelica-jony': { nombre: 'Angélica, Jony y Dulce', pases: 3, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
-  'miguel-xiomy': { nombre: 'Miguel y Xiomy', pases: 2, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
-  'rosario-denis': { nombre: 'Rosario, Denis y familia', pases: 5, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
-  'leo-ligia': { nombre: 'Leo, Ligia y familia', pases: 5, lado: 'Fredy' },  // ⚠ Falta el nombre formal para la invitación
+  'mama-icha': { nombre: 'Osberto Bravo, Alicia Barrios y familia', pases: 5, lado: 'Fredy' },
+  'papi-mami': { nombre: 'Fredy Bravo y Silvia Juárez', pases: 2, lado: 'Fredy' },
+  'diego-marilyn': { nombre: 'Familia Bravo Reina', pases: 6, lado: 'Fredy' },
+  'angelica-jony': { nombre: 'Angélica Bravo y familia', pases: 3, lado: 'Fredy' },
+  'miguel-xiomy': { nombre: 'Miguel Bravo y Xiomara Jerez', pases: 2, lado: 'Fredy' },
+  'rosario-denis': { nombre: 'Familia Ortiz Bravo', pases: 5, lado: 'Fredy' },
+  'leo-ligia': { nombre: 'Familia Bravo Meléndez', pases: 5, lado: 'Fredy' },
   'aury-juarez': { nombre: 'Aury Juárez', pases: 1, lado: 'Fredy' },
   'hugo-godinez': { nombre: 'Hugo Godínez y Leydi Pérez', pases: 2, lado: 'Fredy' },
   'silvia-godinez': { nombre: 'Silvia Godínez y Renata Ángel', pases: 2, lado: 'Fredy' },

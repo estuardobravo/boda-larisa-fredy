@@ -7,7 +7,7 @@
  * Para quitar TODOS los avisos de una vez: mostrarPendientes: false
  */
 export const boda = {
-  mostrarPendientes: true,
+  mostrarPendientes: false,
 
   novios: { ella: 'Larisa', el: 'Fredy', iniciales: 'L&F' },
   frase: 'Con la bendición de Dios y de nuestras familias',
