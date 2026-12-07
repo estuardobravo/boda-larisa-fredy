@@ -32,10 +32,10 @@ export const invitados = {
   'cesar-lopez': { nombre: 'César López', pases: 1, lado: 'Larisa' },
   'fernando-solorzano': { nombre: 'Fernando Solórzano', pases: 1, lado: 'Larisa' },
 
-  // ---- De parte de Fredy (34 invitaciones, 86 pases) ----
+  // ---- De parte de Fredy (35 invitaciones, 88 pases) ----
   'mama-icha': { nombre: 'Osberto Bravo, Alicia Barrios y familia', pases: 5, lado: 'Fredy' },
   'papi-mami': { nombre: 'Fredy Bravo y Silvia Juárez', pases: 2, lado: 'Fredy' },
-  'diego-marilyn': { nombre: 'Familia Bravo Reina', pases: 6, lado: 'Fredy' },
+  'diego-marilyn': { nombre: 'Familia Bravo Reyna', pases: 6, lado: 'Fredy' },
   'angelica-jony': { nombre: 'Angélica Bravo y familia', pases: 3, lado: 'Fredy' },
   'miguel-xiomy': { nombre: 'Miguel Bravo y Xiomara Jerez', pases: 2, lado: 'Fredy' },
   'rosario-denis': { nombre: 'Familia Ortiz Bravo', pases: 5, lado: 'Fredy' },
@@ -46,7 +46,7 @@ export const invitados = {
   'leonela-godinez': { nombre: 'Leonela Godínez y Marco Mérida', pases: 2, lado: 'Fredy' },
   'otto-juarez': { nombre: 'Otto Juárez y Aracely Merida de Juárez', pases: 2, lado: 'Fredy' },
   'garcia-juarez': { nombre: 'Familia García Juárez', pases: 3, lado: 'Fredy' },
-  'juarez-dominguez': { nombre: 'Familia Juárez Domínguez', pases: 4, lado: 'Fredy' },
+  'juarez-dominguez': { nombre: 'Familia Domínguez Juárez', pases: 4, lado: 'Fredy' },
   'roberto-juarez': { nombre: 'Roberto Juárez y familia', pases: 3, lado: 'Fredy' },
   'elias-castillo': { nombre: 'Elías Castillo', pases: 1, lado: 'Fredy' },
   'jose-lopez': { nombre: 'José López y acompañante', pases: 2, lado: 'Fredy' },
@@ -67,4 +67,5 @@ export const invitados = {
   'fredy-vasquez': { nombre: 'Fredy Vásquez y acompañante', pases: 2, lado: 'Fredy' },
   'nando-vasquez': { nombre: 'Nando Vásquez y Julia Juárez', pases: 2, lado: 'Fredy' },
   'ariel-sindy': { nombre: 'Ariel y Sindy Vásquez', pases: 2, lado: 'Fredy' },
+  'julio-juarez': { nombre: 'Julio Juárez y Karina López', pases: 2, lado: 'Fredy' },
 };
