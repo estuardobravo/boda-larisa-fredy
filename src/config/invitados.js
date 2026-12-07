@@ -32,7 +32,7 @@ export const invitados = {
   'cesar-lopez': { nombre: 'César López', pases: 1, lado: 'Larisa' },
   'fernando-solorzano': { nombre: 'Fernando Solórzano', pases: 1, lado: 'Larisa' },
 
-  // ---- De parte de Fredy (35 invitaciones, 88 pases) ----
+  // ---- De parte de Fredy (37 invitaciones, 94 pases) ----
   'mama-icha': { nombre: 'Osberto Bravo, Alicia Barrios y familia', pases: 5, lado: 'Fredy' },
   'papi-mami': { nombre: 'Fredy Bravo y Silvia Juárez', pases: 2, lado: 'Fredy' },
   'diego-marilyn': { nombre: 'Familia Bravo Reyna', pases: 6, lado: 'Fredy' },
@@ -68,4 +68,6 @@ export const invitados = {
   'nando-vasquez': { nombre: 'Nando Vásquez y Julia Juárez', pases: 2, lado: 'Fredy' },
   'ariel-sindy': { nombre: 'Ariel y Sindy Vásquez', pases: 2, lado: 'Fredy' },
   'julio-juarez': { nombre: 'Julio Juárez y Karina López', pases: 2, lado: 'Fredy' },
+  'oscar-juarez': { nombre: 'Oscar Juárez y acompañante', pases: 2, lado: 'Fredy' },
+  'mercy-juarez': { nombre: 'Mercy Juárez y Lucy Juárez', pases: 4, lado: 'Fredy' },
 };
